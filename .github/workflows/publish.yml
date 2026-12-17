@@ -42,6 +42,7 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+          package-manager-cache: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -83,12 +84,13 @@ jobs:
         with:
           run_install: false
 
-      # Node 24 ships npm 11, which is required for npm trusted publishing (OIDC)
+      # Node 24 ships npm 11 (>= 11.5.1), which npm trusted publishing (OIDC) requires
       - name: Install Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -96,7 +98,9 @@ jobs:
       - name: Build package
         run: pnpm build
 
+      # npm trusted publishing: npm exchanges the job's OIDC token (id-token: write)
+      # for a short-lived publish credential, so no NPM_TOKEN secret is needed.
+      # Provenance attestations are generated automatically. Requires a trusted
+      # publisher on npmjs.com for this repo and the workflow file publish.yml.
       - name: Publish to npm
-        run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish
