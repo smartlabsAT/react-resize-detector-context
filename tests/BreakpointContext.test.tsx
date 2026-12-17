@@ -1,7 +1,7 @@
 // BreakpointContext.test.tsx
 import React from 'react';
 import { render } from '@testing-library/react';
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi, type Mock } from 'vitest';
 import { BreakpointProvider, useBreakpoint, BreakpointContextType } from '../src';
 import { useResizeDetector } from 'react-resize-detector';
 
@@ -10,7 +10,7 @@ vi.mock('react-resize-detector', () => ({
   useResizeDetector: vi.fn(),
 }));
 
-const mockedUseResizeDetector = useResizeDetector as jest.Mock;
+const mockedUseResizeDetector = useResizeDetector as Mock;
 // Test component that consumes the context and calls onContext with its value.
 const TestComponent: React.FC<{ onContext?: (context: BreakpointContextType) => void }> = ({ onContext }) => {
   const context = useBreakpoint();

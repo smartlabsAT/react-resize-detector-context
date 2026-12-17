@@ -1,30 +1,13 @@
-import type { StorybookConfig } from "@storybook/react-webpack5";
+import type { StorybookConfig } from "@storybook/react-vite";
+
+// The Vite builder replaces the former webpack5 builder: vite is already a
+// devDependency (for Vitest) and the webpack toolchain pulled in several
+// vulnerable transitive packages (fork-ts-checker, html-webpack-plugin).
 const config: StorybookConfig = {
     stories: ["../src/**/*.stories.@(js|jsx|ts|tsx|mdx)"],
 
-    addons: [
-        "@storybook/addon-links",
-        "@storybook/addon-webpack5-compiler-swc",
-        "@storybook/addon-docs"
-    ],
+    addons: ["@storybook/addon-docs"],
 
-    framework: {
-		name: "@storybook/react-webpack5",
-		options: {
-			builder: {
-				useSWC: true,
-			},
-		},
-	},
-
-    swc: () => ({
-		jsc: {
-			transform: {
-				react: {
-					runtime: "automatic",
-				},
-			},
-		},
-	})
+    framework: "@storybook/react-vite",
 };
 export default config;
