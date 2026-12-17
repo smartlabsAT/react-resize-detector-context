@@ -37,3 +37,6 @@ storybook-static
 playwright-report/
 test-results/
 playwright/.cache/
+
+# Vitest 5 reporter output / attachments
+.vitest/

@@ -1,0 +1,12 @@
+# pnpm settings for this (single-package) repository.
+# Supply-chain hardening, see https://pnpm.io/supply-chain-security
+
+# Only resolve package versions that have been public for at least 7 days
+# (in minutes). Most malicious releases are detected and unpublished within
+# that window. Exempt a reviewed urgent fix via minimumReleaseAgeExclude.
+minimumReleaseAge: 10080
+
+# Refuse a version whose publishing trust evidence (trusted publisher,
+# provenance) is weaker than that of earlier releases of the same package,
+# a typical sign of a hijacked maintainer account.
+trustPolicy: no-downgrade
